@@ -1,0 +1,18 @@
+[Unit]
+Description=Codex Telegram Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<your_username>
+WorkingDirectory=/path/to/codex-telegram-bridge
+ExecStart=/usr/bin/python3 /path/to/codex-telegram-bridge/bridge.py
+Environment=PYTHONUNBUFFERED=1
+Environment=TELEGRAM_BRIDGE_ENV_PATH=/path/to/codex-telegram-bridge/.env
+Environment=PATH=/home/<your_username>/.nvm/versions/node/v22.18.0/bin:/home/<your_username>/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
